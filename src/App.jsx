@@ -1,40 +1,49 @@
-import './index.css'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
-import Education from './components/Education'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import { useEffect, useState } from 'react'
+import { CONTENT } from './data/content.js'
+import Masthead from './components/Masthead.jsx'
+import Cover from './components/Cover.jsx'
+import Projects from './components/Projects.jsx'
+import Background from './components/Background.jsx'
+import Stack from './components/Stack.jsx'
+import Contact from './components/Contact.jsx'
+import Footer from './components/Footer.jsx'
 
-/*
- * App.jsx — Componente raíz que ensambla todas las secciones
- *
- * Nota para Brian:
- * Cada <Section> es un componente independiente que puedes
- * reordenar, quitar o agregar libremente aquí.
- * Los datos vienen de src/data/ — no hay nada hardcodeado en los componentes.
- */
+const readLang = () => {
+  try {
+    const saved = localStorage.getItem('lang')
+    if (saved === 'es' || saved === 'en') return saved
+  } catch {
+    // localStorage puede no estar disponible (modo privado)
+  }
+  return navigator.language?.startsWith('en') ? 'en' : 'es'
+}
 
-function App() {
+export default function App() {
+  const [lang, setLang] = useState(readLang)
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    try {
+      localStorage.setItem('lang', lang)
+    } catch {
+      // sin persistencia, no pasa nada
+    }
+  }, [lang])
+
+  const t = CONTENT[lang]
+  const tr = (es, en) => (lang === 'es' ? es : en)
+
   return (
-    <div className="min-h-screen bg-bg-primary font-sans">
-      <Navbar />
+    <div className="wrap">
+      <Masthead t={t} tr={tr} lang={lang} setLang={setLang} />
       <main>
-        <Hero />
-        <hr className="divider-glow max-w-2xl mx-auto" />
-        <About />
-        <Projects />
-        <hr className="divider-glow max-w-2xl mx-auto" />
-        <Skills />
-        <Education />
-        <hr className="divider-glow max-w-2xl mx-auto" />
-        <Contact />
+        <Cover t={t} tr={tr} links={CONTENT.links} />
+        <Projects t={t} tr={tr} />
+        <Background t={t} tr={tr} />
+        <Stack t={t} />
+        <Contact t={t} links={CONTENT.links} />
       </main>
-      <Footer />
+      <Footer t={t} tr={tr} />
     </div>
   )
 }
-
-export default App

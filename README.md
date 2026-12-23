@@ -1,16 +1,28 @@
-# React + Vite
+# dev-brian.github.io
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portafolio de Brian Romero: https://dev-brian.github.io
 
-Currently, two official plugins are available:
+Estudiante de Ingeniería en Desarrollo y Gestión de Software en la Universidad Tecnológica de Tlaxcala. Aquí están mis proyectos, mi trayectoria y cómo contactarme, en español e inglés.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- React 19 y Vite
+- CSS propio, sin frameworks de UI
+- pnpm
+- Despliegue automático a GitHub Pages con GitHub Actions
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Desarrollo local
 
-## Expanding the ESLint configuration
+```bash
+pnpm install
+pnpm dev       # servidor local
+pnpm lint      # ESLint
+pnpm build     # genera dist/
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Estructura
+
+- `src/data/content.js`: todos los textos en español e inglés
+- `src/components/`: una sección por archivo (portada, proyectos, trayectoria, stack, contacto)
+- `src/index.css`: estilos, con modo oscuro automático
+- `.github/workflows/deploy.yml`: compila y publica en GitHub Pages en cada push a `main`
